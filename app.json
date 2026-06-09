@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "delivery-app",
-    "slug": "delivery-app",
+    "name": "FOYER Delivery",
+    "slug": "foyer-delivery",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,9 +9,39 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.foyer.delivery",
+      "config": {
+        "googleMapsApiKey": "AIzaSyAI8jQQm0CNAt09S0Zk7vS4TcJ92xnNuO8"
+      },
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location"
+        ],
+        "NSLocationWhenInUseUsageDescription": "FOYER Delivery needs your location to show available orders and calculate delivery paths.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "FOYER Delivery needs background location access to share your live delivery progress with customers.",
+        "NSLocationAlwaysUsageDescription": "FOYER Delivery needs background location access to coordinate pickups."
+      }
     },
     "android": {
+      "package": "com.foyer.delivery",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAI8jQQm0CNAt09S0Zk7vS4TcJ92xnNuO8"
+        }
+      },
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -38,11 +68,21 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow FOYER Delivery to access your location to show available orders and calculate delivery paths.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0e21d3fc-4cc3-4488-944b-45d25f6fb7cb"
+      }
+    },
+    "owner": "onasglobal"
   }
 }
